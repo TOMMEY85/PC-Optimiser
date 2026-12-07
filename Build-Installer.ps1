@@ -8,7 +8,7 @@ if (-not (Test-Path $iconPath)) { throw "Icône manquante : $iconPath" }
 if ((Get-Item $iconPath).Length -lt 100) { throw "Icône invalide ou vide : $iconPath" }
 Write-Host "Icône v8 présente : $iconPath" -ForegroundColor DarkGray
 
-Write-Host '=== PC Optimizer v8.1.0 - Publication Windows x64 ===' -ForegroundColor Cyan
+Write-Host '=== PC Optimizer v8.2.0 - Publication Windows x64 ===' -ForegroundColor Cyan
 Push-Location $app
 try {
     dotnet restore
@@ -51,7 +51,7 @@ if ($LASTEXITCODE -ne 0) {
     throw "La compilation Inno Setup a échoué (code $LASTEXITCODE)."
 }
 
-$out = Join-Path $root 'Installer\Output\PCOptimizer-Setup-v8.1.0.exe'
+$out = Join-Path $root 'Installer\Output\PCOptimizer-Setup-v8.2.0.exe'
 Write-Host ''
 Write-Host 'Installation créée :' -ForegroundColor Green
 Write-Host $out -ForegroundColor Green

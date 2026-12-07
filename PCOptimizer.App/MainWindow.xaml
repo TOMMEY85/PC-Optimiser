@@ -341,7 +341,7 @@
                         <Button Style="{StaticResource NavButton}" Content="🎮   Profils de jeux" Click="Gaming_Click"/>
                         <Button Style="{StaticResource NavButton}" Content="◉   Laboratoire réseau" Click="Network_Click"/>
                         <Button Style="{StaticResource NavButton}" Content="⌁   Centre de nettoyage" Click="Cleanup_Click"/>
-                        <Button Style="{StaticResource NavButton}" Content="▣   Démarrage et services" Click="Analyze_Click"/>
+                        <Button Style="{StaticResource NavButton}" Content="▣   Gestionnaire de démarrage" Click="StartupManager_Click"/>
                         <Button Style="{StaticResource NavButton}" Content="◇   Outils avancés" Click="Graphics_Click"/>
                         <Button Style="{StaticResource NavButton}" Content="↻   Sauvegarde / restauration" Click="Restore_Click"/>
                         <Button Style="{StaticResource NavButton}" Content="⚙   Réglages" Click="Productivity_Click"/>

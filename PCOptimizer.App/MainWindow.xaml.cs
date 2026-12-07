@@ -468,6 +468,14 @@ public partial class MainWindow : Window
     private void Home_Click(object sender, RoutedEventArgs e)
         => SetStatus(_expertMode ? "Accueil • Mode Expert actif." : "Accueil affiché.");
 
+    private void StartupManager_Click(object sender, RoutedEventArgs e)
+    {
+        var window = new StartupManagerWindow { Owner = this };
+        window.ShowDialog();
+        LoadSystemInfo();
+        SetStatus("Gestionnaire de démarrage fermé.");
+    }
+
     private void Analyze_Click(object sender, RoutedEventArgs e)
     {
         LoadSystemInfo();
