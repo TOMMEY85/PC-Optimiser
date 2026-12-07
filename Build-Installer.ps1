@@ -12,7 +12,10 @@ Write-Host '=== PC Optimizer v8.2.0 - Publication Windows x64 ===' -ForegroundCo
 Push-Location $app
 try {
     dotnet restore
+    if ($LASTEXITCODE -ne 0) { throw "dotnet restore a échoué (code $LASTEXITCODE)." }
+
     dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=false
+    if ($LASTEXITCODE -ne 0) { throw "dotnet publish a échoué (code $LASTEXITCODE)." }
 }
 finally {
     Pop-Location
