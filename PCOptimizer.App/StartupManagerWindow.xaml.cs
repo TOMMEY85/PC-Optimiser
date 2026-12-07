@@ -172,7 +172,7 @@ public partial class StartupManagerWindow : Window
                     continue;
 
                 var value = key.GetValue(
-                    valueName, "", RegistryValueOptions.DoNotExpandEnvironmentNames)?.ToString() ?? "";
+                    valueName, "", RegistryValueOptions.DoNotExpandEnvironmentNamesEnvironmentNames)?.ToString() ?? "";
                 if (string.IsNullOrWhiteSpace(value))
                     continue;
 
@@ -327,7 +327,7 @@ public partial class StartupManagerWindow : Window
                 throw new InvalidOperationException("Type de valeur non pris en charge : aucune modification effectuée.");
 
             var value = key.GetValue(
-                data.ValueName, "", RegistryValueOptions.DoNotExpand)?.ToString() ?? "";
+                data.ValueName, "", RegistryValueOptions.DoNotExpandEnvironmentNames)?.ToString() ?? "";
             var backup = CopyData(data);
             backup.RegistryKind = kind.ToString();
             backup.ValueData = value;
