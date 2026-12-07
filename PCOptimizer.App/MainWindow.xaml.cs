@@ -279,7 +279,7 @@ public partial class MainWindow : Window
         long diskFree = 0;
         try
         {
-            var root = Path.GetPathRoot(Environment.SystemDirectory) ?? @"C:\\";
+            var root = Path.GetPathRoot(Environment.SystemDirectory) ?? @"C:\";
             var drive = new DriveInfo(root);
             if (drive.IsReady)
             {
