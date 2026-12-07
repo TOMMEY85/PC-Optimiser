@@ -36,6 +36,14 @@ if (-not $iscc) {
 Write-Host "Inno Setup : $iscc" -ForegroundColor DarkGray
 $publish = Join-Path $app 'bin\Release\net8.0-windows\win-x64\publish'
 Copy-Item $iconPath (Join-Path $publish 'PCOptimizer-v8.ico') -Force
+$notices = Join-Path $app 'THIRD-PARTY-NOTICES.txt'
+$license = Join-Path $app 'Licenses\MPL-2.0.txt'
+if (-not (Test-Path $notices)) { throw "Notice de licence manquant : $notices" }
+if (-not (Test-Path $license)) { throw "Licence MPL-2.0 manquante : $license" }
+Copy-Item $notices (Join-Path $publish 'THIRD-PARTY-NOTICES.txt') -Force
+$publishLicenses = Join-Path $publish 'Licenses'
+New-Item -ItemType Directory -Force -Path $publishLicenses | Out-Null
+Copy-Item $license (Join-Path $publishLicenses 'MPL-2.0.txt') -Force
 Write-Host "=== Création du programme d'installation ===" -ForegroundColor Cyan
 & $iscc $installer
 
