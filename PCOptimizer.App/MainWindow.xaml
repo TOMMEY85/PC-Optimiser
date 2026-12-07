@@ -1,7 +1,7 @@
 <Window x:Class="PCOptimizer.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="PC OPTIMIZER // FUTURE HUD"
+        Title="PC OPTIMIZER // HUD FUTURISTE"
         Width="1580" Height="980" MinWidth="1260" MinHeight="820"
         WindowStartupLocation="CenterScreen"
         Background="#050912"
@@ -274,23 +274,23 @@
                     </Grid>
                     <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
                         <TextBlock Text="PC OPTIMIZER" Foreground="#F6FBFF" FontSize="20" FontWeight="Bold"/>
-                        <TextBlock Text="NEURAL PERFORMANCE INTERFACE" Foreground="#55DDF6" FontSize="9" FontWeight="Bold"/>
+                        <TextBlock Text="INTERFACE NEURALE DE PERFORMANCE" Foreground="#55DDF6" FontSize="9" FontWeight="Bold"/>
                     </StackPanel>
                 </StackPanel>
 
                 <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <TextBlock Text="SYSTEM CONTROL" Foreground="#6C8294" FontSize="10" FontWeight="Bold"
+                    <TextBlock Text="CONTRÔLE SYSTÈME" Foreground="#6C8294" FontSize="10" FontWeight="Bold"
                                VerticalAlignment="Center" Margin="0,0,14,0"/>
-                    <Button Style="{StaticResource NavActive}" Width="102" Content="⌂  HUB" Click="Home_Click"/>
+                    <Button Style="{StaticResource NavActive}" Width="102" Content="⌂  ACCUEIL" Click="Home_Click"/>
                     <Button Style="{StaticResource NavButton}" Width="118" Content="⚡  BOOST" Click="Optimize_Click"/>
-                    <Button Style="{StaticResource NavButton}" Width="108" Content="🎮  GAMES" Click="Gaming_Click"/>
-                    <Button Style="{StaticResource NavButton}" Width="108" Content="◉  TOOLS" Click="Analyze_Click"/>
+                    <Button Style="{StaticResource NavButton}" Width="108" Content="🎮  JEUX" Click="Gaming_Click"/>
+                    <Button Style="{StaticResource NavButton}" Width="108" Content="◉  OUTILS" Click="Analyze_Click"/>
                 </StackPanel>
 
                 <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                     <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
-                        <TextBlock Text="EXPERT MODE" Foreground="#8AA0B2" FontSize="9" FontWeight="Bold"/>
-                        <TextBlock Text="ADVANCED CONTROL" Foreground="#4F7086" FontSize="8"/>
+                        <TextBlock Text="MODE EXPERT" Foreground="#8AA0B2" FontSize="9" FontWeight="Bold"/>
+                        <TextBlock Text="CONTRÔLE AVANCÉ" Foreground="#4F7086" FontSize="8"/>
                     </StackPanel>
                     <ToggleButton x:Name="ExpertToggle" Width="54" Height="28" IsChecked="False"
                                   Checked="ExpertToggle_Checked" Unchecked="ExpertToggle_Unchecked">
@@ -335,28 +335,28 @@
 
                     <StackPanel>
                         <TextBlock Text="NAVIGATION // 01" Style="{StaticResource SectionLabel}" Margin="8,12,0,10"/>
-                        <Button Style="{StaticResource NavActive}" Content="◈   Dashboard" Click="Home_Click"/>
-                        <Button Style="{StaticResource NavButton}" Content="▦   System analysis" Click="Analyze_Click"/>
-                        <Button Style="{StaticResource NavButton}" Content="⚡   Optimisation lab" Click="Optimize_Click"/>
-                        <Button Style="{StaticResource NavButton}" Content="🎮   Gaming profiles" Click="Gaming_Click"/>
-                        <Button Style="{StaticResource NavButton}" Content="◉   Network lab" Click="Network_Click"/>
-                        <Button Style="{StaticResource NavButton}" Content="⌁   Cleanup center" Click="Cleanup_Click"/>
-                        <Button Style="{StaticResource NavButton}" Content="▣   Startup & services" Click="Analyze_Click"/>
-                        <Button Style="{StaticResource NavButton}" Content="◇   Advanced tools" Click="Graphics_Click"/>
-                        <Button Style="{StaticResource NavButton}" Content="↻   Backup / restore" Click="Restore_Click"/>
-                        <Button Style="{StaticResource NavButton}" Content="⚙   Settings" Click="Productivity_Click"/>
+                        <Button Style="{StaticResource NavActive}" Content="◈   Tableau de bord" Click="Home_Click"/>
+                        <Button Style="{StaticResource NavButton}" Content="▦   Analyse système" Click="Analyze_Click"/>
+                        <Button Style="{StaticResource NavButton}" Content="⚡   Laboratoire d’optimisation" Click="Optimize_Click"/>
+                        <Button Style="{StaticResource NavButton}" Content="🎮   Profils de jeux" Click="Gaming_Click"/>
+                        <Button Style="{StaticResource NavButton}" Content="◉   Laboratoire réseau" Click="Network_Click"/>
+                        <Button Style="{StaticResource NavButton}" Content="⌁   Centre de nettoyage" Click="Cleanup_Click"/>
+                        <Button Style="{StaticResource NavButton}" Content="▣   Démarrage et services" Click="Analyze_Click"/>
+                        <Button Style="{StaticResource NavButton}" Content="◇   Outils avancés" Click="Graphics_Click"/>
+                        <Button Style="{StaticResource NavButton}" Content="↻   Sauvegarde / restauration" Click="Restore_Click"/>
+                        <Button Style="{StaticResource NavButton}" Content="⚙   Réglages" Click="Productivity_Click"/>
                         <Border Height="1" Background="#1D3748" Margin="6,14,6,12"/>
-                        <TextBlock Text="QUICK ACTIONS" Style="{StaticResource SectionLabel}" Margin="8,0,0,8"/>
-                        <Button Style="{StaticResource CyanButton}" Content="＋  Add a game" Click="AddGame_Click"/>
-                        <Button Style="{StaticResource AmberButton}" Content="⚡  Full optimisation" Click="OptimizeAll_Click"/>
+                        <TextBlock Text="ACTIONS RAPIDES" Style="{StaticResource SectionLabel}" Margin="8,0,0,8"/>
+                        <Button Style="{StaticResource CyanButton}" Content="＋  Ajouter un jeu" Click="AddGame_Click"/>
+                        <Button Style="{StaticResource AmberButton}" Content="⚡  Optimisation complète" Click="OptimizeAll_Click"/>
                     </StackPanel>
 
                     <Border Grid.Row="1" Background="#0B1C29" BorderBrush="#2C5368" BorderThickness="1"
                             CornerRadius="9" Padding="12" Margin="0,12,0,0">
                         <StackPanel>
-                            <TextBlock Text="ACTIVE PROFILE" Foreground="#6A8599" FontSize="9" FontWeight="Bold"/>
+                            <TextBlock Text="PROFIL ACTIF" Foreground="#6A8599" FontSize="9" FontWeight="Bold"/>
                             <TextBlock x:Name="ProfileText" Text="Gaming" Foreground="#49DFFF" FontSize="18" FontWeight="Bold" Margin="0,4,0,0"/>
-                            <TextBlock Text="FPS  /  RESPONSE  /  LOW LATENCY" Foreground="#7791A5" FontSize="8" TextWrapping="Wrap"/>
+                            <TextBlock Text="FPS  /  RÉACTIVITÉ  /  FAIBLE LATENCE" Foreground="#7791A5" FontSize="8" TextWrapping="Wrap"/>
                         </StackPanel>
                     </Border>
                 </Grid>
@@ -373,16 +373,16 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel>
-                            <TextBlock Text="COMMAND CENTER  /  PERFORMANCE OVERVIEW" Style="{StaticResource SectionLabel}"/>
-                            <TextBlock Text="Your PC. Re-engineered." Foreground="#F4F9FC" FontSize="27" FontWeight="Bold" Margin="0,5,0,1"/>
-                            <TextBlock Text="Real-time system telemetry and reversible optimisation controls." Style="{StaticResource SoftText}"/>
+                            <TextBlock Text="CENTRE DE CONTRÔLE  /  VUE DES PERFORMANCES" Style="{StaticResource SectionLabel}"/>
+                            <TextBlock Text="Ton PC. Repensé pour la performance." Foreground="#F4F9FC" FontSize="27" FontWeight="Bold" Margin="0,5,0,1"/>
+                            <TextBlock Text="Télémétrie système et réglages d’optimisation réversibles." Style="{StaticResource SoftText}"/>
                         </StackPanel>
                         <Border Grid.Column="1" Background="#0D1D28" BorderBrush="#2B5866" BorderThickness="1"
                                 CornerRadius="8" Padding="12,8" VerticalAlignment="Center">
                             <StackPanel Orientation="Horizontal">
                                 <Ellipse Width="8" Height="8" Fill="#43E6A3" Margin="0,0,8,0"/>
                                 <StackPanel>
-                                    <TextBlock Text="SYSTEM ONLINE" Foreground="#5CE6B1" FontSize="10" FontWeight="Bold"/>
+                                    <TextBlock Text="SYSTÈME EN LIGNE" Foreground="#5CE6B1" FontSize="10" FontWeight="Bold"/>
                                     <TextBlock x:Name="SystemText" Text="Windows • Analyse en attente" Foreground="#8098AA" FontSize="9"/>
                                 </StackPanel>
                             </StackPanel>
@@ -401,8 +401,8 @@
                         <Border Grid.Column="0" Style="{StaticResource HudCard}">
                             <StackPanel>
                                 <DockPanel Margin="0,0,0,12">
-                                    <TextBlock Text="01  /  LIVE TELEMETRY" Style="{StaticResource SectionLabel}"/>
-                                    <TextBlock Text="HARDWARE STATUS" Foreground="#617E92" FontSize="9" HorizontalAlignment="Right"/>
+                                    <TextBlock Text="01  /  TÉLÉMÉTRIE EN DIRECT" Style="{StaticResource SectionLabel}"/>
+                                    <TextBlock Text="ÉTAT DU MATÉRIEL" Foreground="#617E92" FontSize="9" HorizontalAlignment="Right"/>
                                 </DockPanel>
                                 <Grid>
                                     <Grid.ColumnDefinitions>
@@ -416,33 +416,33 @@
 
                                     <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource InnerCard}">
                                         <StackPanel>
-                                            <TextBlock Text="CPU  /  PROCESSOR" Foreground="#6D93A9" FontSize="9" FontWeight="Bold"/>
+                                            <TextBlock Text="CPU  /  PROCESSEUR" Foreground="#6D93A9" FontSize="9" FontWeight="Bold"/>
                                             <TextBlock x:Name="CpuText" Text="Detecting..." Style="{StaticResource MetricValue}" Margin="0,7,0,2" TextWrapping="Wrap"/>
-                                            <TextBlock Text="PROCESSING UNIT" Style="{StaticResource DimText}"/>
+                                            <TextBlock Text="UNITÉ DE TRAITEMENT" Style="{StaticResource DimText}"/>
                                             <ProgressBar Height="4" Margin="0,10,0,0" Minimum="0" Maximum="100" Value="18" Foreground="#00DDF6" Background="#1B2C3B"/>
                                         </StackPanel>
                                     </Border>
                                     <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource InnerCard}" Margin="0,0,0,8">
                                         <StackPanel>
-                                            <TextBlock Text="GPU  /  GRAPHICS" Foreground="#6D93A9" FontSize="9" FontWeight="Bold"/>
+                                            <TextBlock Text="GPU  /  GRAPHIQUE" Foreground="#6D93A9" FontSize="9" FontWeight="Bold"/>
                                             <TextBlock x:Name="GpuText" Text="Detecting..." Style="{StaticResource MetricValue}" Margin="0,7,0,2" TextWrapping="Wrap"/>
-                                            <TextBlock Text="GRAPHICS PROCESSOR" Style="{StaticResource DimText}"/>
+                                            <TextBlock Text="PROCESSEUR GRAPHIQUE" Style="{StaticResource DimText}"/>
                                             <ProgressBar Height="4" Margin="0,10,0,0" Minimum="0" Maximum="100" Value="12" Foreground="#FF9A4B" Background="#1B2C3B"/>
                                         </StackPanel>
                                     </Border>
                                     <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource InnerCard}">
                                         <StackPanel>
-                                            <TextBlock Text="RAM  /  MEMORY" Foreground="#6D93A9" FontSize="9" FontWeight="Bold"/>
+                                            <TextBlock Text="RAM  /  MÉMOIRE" Foreground="#6D93A9" FontSize="9" FontWeight="Bold"/>
                                             <TextBlock x:Name="RamText" Text="Detecting..." Style="{StaticResource MetricValue}" Margin="0,7,0,2"/>
-                                            <TextBlock Text="PHYSICAL MEMORY" Style="{StaticResource DimText}"/>
+                                            <TextBlock Text="MÉMOIRE PHYSIQUE" Style="{StaticResource DimText}"/>
                                             <ProgressBar Height="4" Margin="0,10,0,0" Minimum="0" Maximum="100" Value="42" Foreground="#4FBEFF" Background="#1B2C3B"/>
                                         </StackPanel>
                                     </Border>
                                     <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource InnerCard}" Margin="0,0,0,8">
                                         <StackPanel>
-                                            <TextBlock Text="SSD  /  STORAGE" Foreground="#6D93A9" FontSize="9" FontWeight="Bold"/>
+                                            <TextBlock Text="SSD  /  STOCKAGE" Foreground="#6D93A9" FontSize="9" FontWeight="Bold"/>
                                             <TextBlock x:Name="DiskText" Text="Detecting..." Style="{StaticResource MetricValue}" Margin="0,7,0,2"/>
-                                            <TextBlock Text="SYSTEM DRIVE FREE SPACE" Style="{StaticResource DimText}"/>
+                                            <TextBlock Text="ESPACE LIBRE DU DISQUE SYSTÈME" Style="{StaticResource DimText}"/>
                                             <ProgressBar Height="4" Margin="0,10,0,0" Minimum="0" Maximum="100" Value="70" Foreground="#F2B84A" Background="#1B2C3B"/>
                                         </StackPanel>
                                     </Border>
@@ -451,16 +451,16 @@
                                     <Grid>
                                         <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
                                         <StackPanel>
-                                            <TextBlock Text="OS BUILD" Foreground="#66869B" FontSize="8"/>
+                                            <TextBlock Text="VERSION WINDOWS" Foreground="#66869B" FontSize="8"/>
                                             <TextBlock Text="WINDOWS x64" Foreground="#DDEBF5" FontSize="10" FontWeight="Bold" Margin="0,3,0,0"/>
                                         </StackPanel>
                                         <StackPanel Grid.Column="1">
-                                            <TextBlock Text="CONTROL MODE" Foreground="#66869B" FontSize="8"/>
-                                            <TextBlock Text="REAL-TIME" Foreground="#47DDF5" FontSize="10" FontWeight="Bold" Margin="0,3,0,0"/>
+                                            <TextBlock Text="MODE DE CONTRÔLE" Foreground="#66869B" FontSize="8"/>
+                                            <TextBlock Text="TEMPS RÉEL" Foreground="#47DDF5" FontSize="10" FontWeight="Bold" Margin="0,3,0,0"/>
                                         </StackPanel>
                                         <StackPanel Grid.Column="2">
                                             <TextBlock Text="PROFILE" Foreground="#66869B" FontSize="8"/>
-                                            <TextBlock Text="ADAPTIVE" Foreground="#FFB45F" FontSize="10" FontWeight="Bold" Margin="0,3,0,0"/>
+                                            <TextBlock Text="ADAPTATIF" Foreground="#FFB45F" FontSize="10" FontWeight="Bold" Margin="0,3,0,0"/>
                                         </StackPanel>
                                     </Grid>
                                 </Border>
@@ -470,7 +470,7 @@
                         <!-- CENTRAL PERFORMANCE CORE -->
                         <Border Grid.Column="1" Style="{StaticResource HudCard}">
                             <StackPanel HorizontalAlignment="Center">
-                                <TextBlock Text="02  /  PERFORMANCE CORE" Style="{StaticResource SectionLabel}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="02  /  CŒUR DE PERFORMANCE" Style="{StaticResource SectionLabel}" HorizontalAlignment="Center"/>
                                 <Grid Width="214" Height="214" Margin="0,8,0,4">
                                     <Ellipse Stroke="#233A4A" StrokeThickness="2"/>
                                     <Ellipse Margin="9" Stroke="#FF9C4B" StrokeThickness="2" StrokeDashArray="2 5" Opacity="0.95"/>
@@ -479,24 +479,24 @@
                                     <Ellipse Margin="42" Stroke="#162C3C" StrokeThickness="9"/>
                                     <Ellipse Margin="42" Stroke="{StaticResource CyanBrush}" StrokeThickness="3" StrokeDashArray="15 7" Opacity="0.9"/>
                                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                                        <TextBlock Text="SYSTEM SCORE" Foreground="#78A0B4" FontSize="9" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="SCORE SYSTÈME" Foreground="#78A0B4" FontSize="9" FontWeight="Bold" HorizontalAlignment="Center"/>
                                         <TextBlock x:Name="ScoreText" Text="-- / 100" Foreground="#F5FBFF" FontSize="31" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,3,0,0"/>
-                                        <TextBlock Text="CORE STABILITY" Foreground="#FFB15B" FontSize="9" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="STABILITÉ DU SYSTÈME" Foreground="#FFB15B" FontSize="9" FontWeight="Bold" HorizontalAlignment="Center"/>
                                     </StackPanel>
                                 </Grid>
                                 <ProgressBar x:Name="ScoreBar" Height="5" Width="180" Minimum="0" Maximum="100" Value="0"
                                              Foreground="#18D8F4" Background="#1B2D3C" Margin="0,0,0,9"/>
-                                <TextBlock x:Name="ScoreHint" Text="Awaiting system analysis..." Style="{StaticResource SoftText}"
+                                <TextBlock x:Name="ScoreHint" Text="En attente de l’analyse système..." Style="{StaticResource SoftText}"
                                            TextAlignment="Center" TextWrapping="Wrap" Width="190" Margin="0,0,0,11"/>
-                                <Button Style="{StaticResource AmberButton}" Content="⚡  INITIATE FULL BOOST"
+                                <Button Style="{StaticResource AmberButton}" Content="⚡  LANCER L’OPTIMISATION"
                                         Click="OptimizeAll_Click" Width="190"/>
                             </StackPanel>
                         </Border>
 
-                        <!-- ACTIVE PROFILE -->
+                        <!-- PROFIL ACTIF -->
                         <Border Grid.Column="2" Style="{StaticResource HudCard}" Margin="0,0,0,12">
                             <StackPanel>
-                                <TextBlock Text="03  /  OPERATION PROFILE" Style="{StaticResource SectionLabel}"/>
+                                <TextBlock Text="03  /  PROFIL D’UTILISATION" Style="{StaticResource SectionLabel}"/>
                                 <Grid Width="104" Height="104" Margin="0,12,0,8" HorizontalAlignment="Center">
                                     <Ellipse Stroke="#1C394A" StrokeThickness="9"/>
                                     <Ellipse Margin="9" Stroke="#00CFF0" StrokeThickness="2" StrokeDashArray="2 3"/>
@@ -519,30 +519,30 @@
                     <Border x:Name="ExpertSection" Style="{StaticResource HudCard}" Visibility="Collapsed">
                         <StackPanel>
                             <DockPanel Margin="0,0,0,12">
-                                <TextBlock Text="04  /  EXPERT CONTROL MATRIX" Style="{StaticResource SectionLabel}"/>
-                                <TextBlock Text="ADVANCED SETTINGS UNLOCKED" Foreground="#FFB15B" FontSize="9" HorizontalAlignment="Right"/>
+                                <TextBlock Text="04  /  MATRICE DE CONTRÔLE EXPERT" Style="{StaticResource SectionLabel}"/>
+                                <TextBlock Text="RÉGLAGES AVANCÉS DÉVERROUILLÉS" Foreground="#FFB15B" FontSize="9" HorizontalAlignment="Right"/>
                             </DockPanel>
                             <Grid>
                                 <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
                                 <Border Grid.Column="0" Style="{StaticResource InnerCard}">
                                     <StackPanel>
-                                        <TextBlock Text="POWER PROFILE" Foreground="#F2F8FC" FontWeight="Bold" FontSize="12"/>
-                                        <TextBlock Text="Switch the Windows power plan." Style="{StaticResource SoftText}" Margin="0,4,0,10"/>
-                                        <Button Style="{StaticResource AmberButton}" Content="APPLY HIGH PERFORMANCE" Click="Power_Click"/>
+                                        <TextBlock Text="PROFIL D’ALIMENTATION" Foreground="#F2F8FC" FontWeight="Bold" FontSize="12"/>
+                                        <TextBlock Text="Modifier le mode d’alimentation Windows." Style="{StaticResource SoftText}" Margin="0,4,0,10"/>
+                                        <Button Style="{StaticResource AmberButton}" Content="ACTIVER HAUTES PERFORMANCES" Click="Power_Click"/>
                                     </StackPanel>
                                 </Border>
                                 <Border Grid.Column="1" Style="{StaticResource InnerCard}">
                                     <StackPanel>
-                                        <TextBlock Text="DNS CONTROL" Foreground="#F2F8FC" FontWeight="Bold" FontSize="12"/>
-                                        <TextBlock Text="Choose a gaming or download resolver." Style="{StaticResource SoftText}" Margin="0,4,0,10"/>
-                                        <Button Style="{StaticResource CyanButton}" Content="OPEN DNS PROFILES" Click="OpenDnsProfiles_Click"/>
+                                        <TextBlock Text="CONTRÔLE DNS" Foreground="#F2F8FC" FontWeight="Bold" FontSize="12"/>
+                                        <TextBlock Text="Choisir un DNS pour le jeu ou les téléchargements." Style="{StaticResource SoftText}" Margin="0,4,0,10"/>
+                                        <Button Style="{StaticResource CyanButton}" Content="OUVRIR LES PROFILS DNS" Click="OpenDnsProfiles_Click"/>
                                     </StackPanel>
                                 </Border>
                                 <Border Grid.Column="2" Style="{StaticResource InnerCard}" Margin="0,0,0,8">
                                     <StackPanel>
-                                        <TextBlock Text="CUSTOM GAME" Foreground="#F2F8FC" FontWeight="Bold" FontSize="12"/>
-                                        <TextBlock Text="Boost the selected custom game." Style="{StaticResource SoftText}" Margin="0,4,0,10"/>
-                                        <Button Style="{StaticResource VioletButton}" Content="OPTIMISE SELECTED GAME" Click="OptimizeCustomGame_Click"/>
+                                        <TextBlock Text="JEU PERSONNALISÉ" Foreground="#F2F8FC" FontWeight="Bold" FontSize="12"/>
+                                        <TextBlock Text="Optimiser le jeu personnalisé sélectionné." Style="{StaticResource SoftText}" Margin="0,4,0,10"/>
+                                        <Button Style="{StaticResource VioletButton}" Content="OPTIMISER LE JEU SÉLECTIONNÉ" Click="OptimizeCustomGame_Click"/>
                                     </StackPanel>
                                 </Border>
                             </Grid>
@@ -553,30 +553,30 @@
                     <Border Style="{StaticResource HudCard}">
                         <StackPanel>
                             <DockPanel Margin="0,0,0,10">
-                                <TextBlock Text="05  /  ACTIVE OPTIMISATIONS" Style="{StaticResource SectionLabel}"/>
-                                <TextBlock Text="TOGGLE CONTROL  •  REVERSIBLE SETTINGS" Foreground="#6E8799" FontSize="9" HorizontalAlignment="Right"/>
+                                <TextBlock Text="05  /  OPTIMISATIONS ACTIVES" Style="{StaticResource SectionLabel}"/>
+                                <TextBlock Text="INTERRUPTEURS  •  RÉGLAGES RÉVERSIBLES" Foreground="#6E8799" FontSize="9" HorizontalAlignment="Right"/>
                             </DockPanel>
                             <Grid>
                                 <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
                                 <Border Grid.Column="0" Style="{StaticResource InnerCard}">
                                     <StackPanel>
-                                        <TextBlock Text="⚡  HIGH PERFORMANCE" Foreground="#F1F8FC" FontWeight="Bold" FontSize="11"/>
-                                        <TextBlock x:Name="PowerStateText" Text="OFF  /  STANDBY" Foreground="#8198A9" FontSize="9" FontWeight="Bold" Margin="0,5,0,7"/>
-                                        <CheckBox x:Name="PowerToggle" Style="{StaticResource HudCheckBox}" Content="POWER PLAN" Checked="PowerToggle_Checked" Unchecked="PowerToggle_Unchecked"/>
+                                        <TextBlock Text="⚡  HAUTES PERFORMANCES" Foreground="#F1F8FC" FontWeight="Bold" FontSize="11"/>
+                                        <TextBlock x:Name="PowerStateText" Text="OFF  /  EN VEILLE" Foreground="#8198A9" FontSize="9" FontWeight="Bold" Margin="0,5,0,7"/>
+                                        <CheckBox x:Name="PowerToggle" Style="{StaticResource HudCheckBox}" Content="MODE D’ALIMENTATION" Checked="PowerToggle_Checked" Unchecked="PowerToggle_Unchecked"/>
                                     </StackPanel>
                                 </Border>
                                 <Border Grid.Column="1" Style="{StaticResource InnerCard}">
                                     <StackPanel>
-                                        <TextBlock Text="⌖  RAW MOUSE INPUT" Foreground="#F1F8FC" FontWeight="Bold" FontSize="11"/>
-                                        <TextBlock x:Name="MouseStateText" Text="OFF  /  DEFAULT" Foreground="#8198A9" FontSize="9" FontWeight="Bold" Margin="0,5,0,7"/>
-                                        <CheckBox x:Name="MouseToggle" Style="{StaticResource HudCheckBox}" Content="MOUSE ACCELERATION" Checked="MouseToggle_Checked" Unchecked="MouseToggle_Unchecked"/>
+                                        <TextBlock Text="⌖  SOURIS SANS ACCÉLÉRATION" Foreground="#F1F8FC" FontWeight="Bold" FontSize="11"/>
+                                        <TextBlock x:Name="MouseStateText" Text="OFF  /  PAR DÉFAUT" Foreground="#8198A9" FontSize="9" FontWeight="Bold" Margin="0,5,0,7"/>
+                                        <CheckBox x:Name="MouseToggle" Style="{StaticResource HudCheckBox}" Content="ACCÉLÉRATION SOURIS" Checked="MouseToggle_Checked" Unchecked="MouseToggle_Unchecked"/>
                                     </StackPanel>
                                 </Border>
                                 <Border Grid.Column="2" Style="{StaticResource InnerCard}" Margin="0,0,0,8">
                                     <StackPanel>
-                                        <TextBlock Text="⌁  GAMING NETWORK" Foreground="#F1F8FC" FontWeight="Bold" FontSize="11"/>
-                                        <TextBlock x:Name="NetworkStateText" Text="OFF  /  AUTO DNS" Foreground="#8198A9" FontSize="9" FontWeight="Bold" Margin="0,5,0,7"/>
-                                        <CheckBox x:Name="NetworkToggle" Style="{StaticResource HudCheckBox}" Content="DNS GAMING PROFILE" Checked="NetworkToggle_Checked" Unchecked="NetworkToggle_Unchecked"/>
+                                        <TextBlock Text="⌁  RÉSEAU GAMING" Foreground="#F1F8FC" FontWeight="Bold" FontSize="11"/>
+                                        <TextBlock x:Name="NetworkStateText" Text="OFF  /  DNS AUTOMATIQUE" Foreground="#8198A9" FontSize="9" FontWeight="Bold" Margin="0,5,0,7"/>
+                                        <CheckBox x:Name="NetworkToggle" Style="{StaticResource HudCheckBox}" Content="PROFIL DNS GAMING" Checked="NetworkToggle_Checked" Unchecked="NetworkToggle_Unchecked"/>
                                     </StackPanel>
                                 </Border>
                             </Grid>
@@ -590,35 +590,35 @@
                         <Border Grid.Column="0" Style="{StaticResource HudCard}">
                             <StackPanel>
                                 <DockPanel Margin="0,0,0,12">
-                                    <TextBlock Text="06  /  GAME PROFILE MATRIX" Style="{StaticResource SectionLabel}"/>
-                                    <TextBlock Text="GAME PROCESS PRIORITY" Foreground="#71899B" FontSize="9" HorizontalAlignment="Right"/>
+                                    <TextBlock Text="06  /  PROFILS DE JEUX" Style="{StaticResource SectionLabel}"/>
+                                    <TextBlock Text="PRIORITÉ DES PROCESSUS DE JEU" Foreground="#71899B" FontSize="9" HorizontalAlignment="Right"/>
                                 </DockPanel>
                                 <Grid>
                                     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
                                     <Border Grid.Column="0" Style="{StaticResource InnerCard}">
                                         <StackPanel>
                                             <TextBlock Text="FORTNITE" Foreground="#F3F9FC" FontSize="16" FontWeight="Bold"/>
-                                            <TextBlock Text="EPIC GAMES  /  PERFORMANCE PROFILE" Foreground="#69869A" FontSize="8" Margin="0,3,0,10"/>
-                                            <Button Style="{StaticResource CyanButton}" Content="BOOST FORTNITE" Click="Fortnite_Click"/>
+                                            <TextBlock Text="EPIC GAMES  /  PROFIL PERFORMANCE" Foreground="#69869A" FontSize="8" Margin="0,3,0,10"/>
+                                            <Button Style="{StaticResource CyanButton}" Content="OPTIMISER FORTNITE" Click="Fortnite_Click"/>
                                         </StackPanel>
                                     </Border>
                                     <Border Grid.Column="1" Style="{StaticResource InnerCard}" Margin="0,0,0,8">
                                         <StackPanel>
                                             <TextBlock Text="CALL OF DUTY" Foreground="#F3F9FC" FontSize="16" FontWeight="Bold"/>
-                                            <TextBlock Text="ACTIVISION  /  PERFORMANCE PROFILE" Foreground="#69869A" FontSize="8" Margin="0,3,0,10"/>
-                                            <Button Style="{StaticResource AmberButton}" Content="BOOST CALL OF DUTY" Click="CallOfDuty_Click"/>
+                                            <TextBlock Text="ACTIVISION  /  PROFIL PERFORMANCE" Foreground="#69869A" FontSize="8" Margin="0,3,0,10"/>
+                                            <Button Style="{StaticResource AmberButton}" Content="OPTIMISER CALL OF DUTY" Click="CallOfDuty_Click"/>
                                         </StackPanel>
                                     </Border>
                                 </Grid>
-                                <TextBlock x:Name="GameStatusText" Text="Game scan pending..." Style="{StaticResource SoftText}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                                <TextBlock x:Name="GameStatusText" Text="Analyse des jeux en attente..." Style="{StaticResource SoftText}" TextWrapping="Wrap" Margin="0,0,0,8"/>
                                 <DockPanel Margin="0,0,0,7">
-                                    <TextBlock Text="CUSTOM GAME LIBRARY" Style="{StaticResource SectionLabel}"/>
-                                    <Button Style="{StaticResource HudButton}" Content="＋ ADD GAME" Click="AddGame_Click" HorizontalAlignment="Right" Padding="10,6"/>
+                                    <TextBlock Text="JEU PERSONNALISÉ LIBRARY" Style="{StaticResource SectionLabel}"/>
+                                    <Button Style="{StaticResource HudButton}" Content="＋ AJOUTER UN JEU" Click="AddGame_Click" HorizontalAlignment="Right" Padding="10,6"/>
                                 </DockPanel>
                                 <ListBox x:Name="CustomGamesList" Style="{StaticResource HudListBox}" Height="90"/>
                                 <StackPanel Orientation="Horizontal" Margin="0,9,0,0">
-                                    <Button Style="{StaticResource VioletButton}" Content="BOOST SELECTED GAME" Click="OptimizeCustomGame_Click"/>
-                                    <Button Style="{StaticResource HudButton}" Content="BOOST RUNNING GAMES" Click="GameBooster_Click"/>
+                                    <Button Style="{StaticResource VioletButton}" Content="OPTIMISER LE JEU SÉLECTIONNÉ" Click="OptimizeCustomGame_Click"/>
+                                    <Button Style="{StaticResource HudButton}" Content="BOOSTER LES JEUX EN COURS" Click="GameBooster_Click"/>
                                 </StackPanel>
                             </StackPanel>
                         </Border>
@@ -626,28 +626,28 @@
                         <Border Grid.Column="1" Style="{StaticResource HudCard}" Margin="0,0,0,12">
                             <StackPanel>
                                 <DockPanel Margin="0,0,0,12">
-                                    <TextBlock Text="07  /  NETWORK LAB" Style="{StaticResource SectionLabel}"/>
-                                    <TextBlock Text="DNS PROFILES" Foreground="#71899B" FontSize="9" HorizontalAlignment="Right"/>
+                                    <TextBlock Text="07  /  LABORATOIRE RÉSEAU" Style="{StaticResource SectionLabel}"/>
+                                    <TextBlock Text="PROFILS DNS" Foreground="#71899B" FontSize="9" HorizontalAlignment="Right"/>
                                 </DockPanel>
                                 <Border Background="#091521" BorderBrush="#1E3C4F" BorderThickness="1" CornerRadius="8" Padding="11">
                                     <StackPanel>
-                                        <TextBlock Text="GAMING RESOLVER" Foreground="#55E5FF" FontWeight="Bold" FontSize="11"/>
+                                        <TextBlock Text="DNS POUR LE JEU" Foreground="#55E5FF" FontWeight="Bold" FontSize="11"/>
                                         <TextBlock Text="Cloudflare  •  1.1.1.1  /  1.0.0.1" Style="{StaticResource SoftText}" Margin="0,3,0,8"/>
-                                        <Button Style="{StaticResource CyanButton}" Content="APPLY GAMING DNS" Click="DnsGaming_Click"/>
+                                        <Button Style="{StaticResource CyanButton}" Content="APPLIQUER LE DNS GAMING" Click="DnsGaming_Click"/>
                                     </StackPanel>
                                 </Border>
                                 <Border Background="#091521" BorderBrush="#3F3A2D" BorderThickness="1" CornerRadius="8" Padding="11" Margin="0,0,0,8">
                                     <StackPanel>
-                                        <TextBlock Text="DOWNLOAD RESOLVER" Foreground="#FFB66A" FontWeight="Bold" FontSize="11"/>
+                                        <TextBlock Text="DNS POUR LES TÉLÉCHARGEMENTS" Foreground="#FFB66A" FontWeight="Bold" FontSize="11"/>
                                         <TextBlock Text="Google  •  8.8.8.8  /  8.8.4.4" Style="{StaticResource SoftText}" Margin="0,3,0,8"/>
-                                        <Button Style="{StaticResource AmberButton}" Content="APPLY DOWNLOAD DNS" Click="DnsDownload_Click"/>
+                                        <Button Style="{StaticResource AmberButton}" Content="APPLIQUER LE DNS TÉLÉCHARGEMENT" Click="DnsDownload_Click"/>
                                     </StackPanel>
                                 </Border>
                                 <StackPanel Orientation="Horizontal">
-                                    <Button Style="{StaticResource HudButton}" Content="↺ RESTORE AUTO DNS" Click="DnsAuto_Click"/>
-                                    <Button Style="{StaticResource HudButton}" Content="◉ TEST LATENCY" Click="Network_Click"/>
+                                    <Button Style="{StaticResource HudButton}" Content="↺ DNS AUTOMATIQUE" Click="DnsAuto_Click"/>
+                                    <Button Style="{StaticResource HudButton}" Content="◉ TESTER LA LATENCE" Click="Network_Click"/>
                                 </StackPanel>
-                                <TextBlock x:Name="DnsStatusText" Text="DNS PROFILE: AUTOMATIC" Style="{StaticResource SoftText}" Margin="0,4,0,0"/>
+                                <TextBlock x:Name="DnsStatusText" Text="PROFIL DNS : AUTOMATIQUE" Style="{StaticResource SoftText}" Margin="0,4,0,0"/>
                             </StackPanel>
                         </Border>
                     </Grid>
@@ -655,41 +655,41 @@
                     <!-- SYSTEM TOOLS -->
                     <Border Style="{StaticResource HudCard}">
                         <StackPanel>
-                            <TextBlock Text="08  /  SYSTEM OPERATIONS" Style="{StaticResource SectionLabel}" Margin="0,0,0,11"/>
+                            <TextBlock Text="08  /  OUTILS SYSTÈME" Style="{StaticResource SectionLabel}" Margin="0,0,0,11"/>
                             <Grid>
                                 <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
                                 <Border Grid.Column="0" Style="{StaticResource InnerCard}">
                                     <StackPanel>
-                                        <TextBlock Text="◈ POWER" Foreground="#F3F8FC" FontWeight="Bold" FontSize="11"/>
-                                        <TextBlock Text="Windows power plan" Style="{StaticResource DimText}" Margin="0,4,0,8"/>
-                                        <Button Style="{StaticResource AmberButton}" Content="SET PERFORMANCE" Click="Power_Click"/>
+                                        <TextBlock Text="◈ ALIMENTATION" Foreground="#F3F8FC" FontWeight="Bold" FontSize="11"/>
+                                        <TextBlock Text="Mode d’alimentation Windows" Style="{StaticResource DimText}" Margin="0,4,0,8"/>
+                                        <Button Style="{StaticResource AmberButton}" Content="ACTIVER PERFORMANCES" Click="Power_Click"/>
                                     </StackPanel>
                                 </Border>
                                 <Border Grid.Column="1" Style="{StaticResource InnerCard}">
                                     <StackPanel>
-                                        <TextBlock Text="⌁ NETWORK" Foreground="#F3F8FC" FontWeight="Bold" FontSize="11"/>
-                                        <TextBlock Text="DNS cache and ping test" Style="{StaticResource DimText}" Margin="0,4,0,8"/>
-                                        <Button Style="{StaticResource CyanButton}" Content="RUN DIAGNOSTIC" Click="Network_Click"/>
+                                        <TextBlock Text="⌁ RÉSEAU" Foreground="#F3F8FC" FontWeight="Bold" FontSize="11"/>
+                                        <TextBlock Text="Cache DNS et test de ping" Style="{StaticResource DimText}" Margin="0,4,0,8"/>
+                                        <Button Style="{StaticResource CyanButton}" Content="LANCER LE DIAGNOSTIC" Click="Network_Click"/>
                                     </StackPanel>
                                 </Border>
                                 <Border Grid.Column="2" Style="{StaticResource InnerCard}">
                                     <StackPanel>
-                                        <TextBlock Text="▣ CLEANUP" Foreground="#F3F8FC" FontWeight="Bold" FontSize="11"/>
-                                        <TextBlock Text="Temporary files" Style="{StaticResource DimText}" Margin="0,4,0,8"/>
-                                        <Button Style="{StaticResource GreenButton}" Content="CLEAN TEMP FILES" Click="Cleanup_Click"/>
+                                        <TextBlock Text="▣ NETTOYAGE" Foreground="#F3F8FC" FontWeight="Bold" FontSize="11"/>
+                                        <TextBlock Text="Fichiers temporaires" Style="{StaticResource DimText}" Margin="0,4,0,8"/>
+                                        <Button Style="{StaticResource GreenButton}" Content="NETTOYER LES FICHIERS" Click="Cleanup_Click"/>
                                     </StackPanel>
                                 </Border>
                                 <Border Grid.Column="3" Style="{StaticResource InnerCard}" Margin="0,0,0,8">
                                     <StackPanel>
-                                        <TextBlock Text="▤ GRAPHICS" Foreground="#F3F8FC" FontWeight="Bold" FontSize="11"/>
-                                        <TextBlock Text="Windows graphics settings" Style="{StaticResource DimText}" Margin="0,4,0,8"/>
-                                        <Button Style="{StaticResource VioletButton}" Content="OPEN GRAPHICS" Click="Graphics_Click"/>
+                                        <TextBlock Text="▤ GRAPHIQUES" Foreground="#F3F8FC" FontWeight="Bold" FontSize="11"/>
+                                        <TextBlock Text="Paramètres graphiques Windows" Style="{StaticResource DimText}" Margin="0,4,0,8"/>
+                                        <Button Style="{StaticResource VioletButton}" Content="OUVRIR LES PARAMÈTRES" Click="Graphics_Click"/>
                                     </StackPanel>
                                 </Border>
                             </Grid>
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                <Button Style="{StaticResource HudButton}" Content="SAVE CURRENT STATE" Click="Backup_Click"/>
-                                <Button Style="{StaticResource DangerButton}" Content="RESTORE LAST BACKUP" Click="Restore_Click"/>
+                                <Button Style="{StaticResource HudButton}" Content="SAUVEGARDER L’ÉTAT ACTUEL" Click="Backup_Click"/>
+                                <Button Style="{StaticResource DangerButton}" Content="RESTAURER LA DERNIÈRE SAUVEGARDE" Click="Restore_Click"/>
                             </StackPanel>
                         </StackPanel>
                     </Border>
@@ -703,12 +703,12 @@
                 <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <Ellipse Width="7" Height="7" Fill="#42E6A2" Margin="0,0,7,0"/>
-                    <TextBlock Text="CORE ONLINE" Foreground="#58E8B1" FontSize="9" FontWeight="Bold"/>
-                    <TextBlock Text="   /   PC OPTIMIZER 8.0 FUTURE HUD" Foreground="#5B7486" FontSize="9"/>
+                    <TextBlock Text="SYSTÈME OPÉRATIONNEL" Foreground="#58E8B1" FontSize="9" FontWeight="Bold"/>
+                    <TextBlock Text="   /   PC OPTIMIZER 8.0 HUD FUTURISTE" Foreground="#5B7486" FontSize="9"/>
                 </StackPanel>
                 <TextBlock x:Name="StatusText" Grid.Column="1" Text="System ready." Foreground="#A1B5C4"
                            FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                <TextBlock Grid.Column="2" Text="CYAN // AMBER // PERFORMANCE" Foreground="#59778A"
+                <TextBlock Grid.Column="2" Text="CYAN // AMBRE // PERFORMANCE" Foreground="#59778A"
                            FontSize="8" VerticalAlignment="Center"/>
             </Grid>
         </Border>
