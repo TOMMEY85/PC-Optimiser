@@ -62,7 +62,6 @@
             <Setter Property="Foreground" Value="#5FDFFF"/>
             <Setter Property="FontSize" Value="10"/>
             <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="CharacterSpacing" Value="180"/>
         </Style>
         <Style x:Key="SoftText" TargetType="TextBlock">
             <Setter Property="Foreground" Value="{StaticResource TextSoft}"/>
