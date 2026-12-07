@@ -6,6 +6,7 @@ using System.Text;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Data;
+using System.Windows.Media;
 using Microsoft.Win32;
 
 namespace PCOptimizer;
@@ -47,7 +48,9 @@ public sealed class StartupEntry : INotifyPropertyChanged
     public bool IsEnabled => _isEnabled;
     public string ActionLabel => _isEnabled ? "DÉSACTIVER" : "RÉACTIVER";
     public string StatusLabel => _isEnabled ? "ACTIF" : "DÉSACTIVÉ";
-    public string StatusColor => _isEnabled ? "#52E6AE" : "#FFB45F";
+    public Brush StatusColor => _isEnabled
+        ? new SolidColorBrush(Color.FromRgb(82, 230, 174))
+        : new SolidColorBrush(Color.FromRgb(255, 180, 95));
 
     internal void SetEnabled(bool value)
     {
@@ -217,7 +220,17 @@ public partial class StartupManagerWindow : Window
             if (string.IsNullOrWhiteSpace(folder) || !Directory.Exists(folder))
                 continue;
 
-            foreach (var file in Directory.EnumerateFiles(folder))
+            string[] files;
+            try
+            {
+                files = Directory.GetFiles(folder);
+            }
+            catch
+            {
+                continue;
+            }
+
+            foreach (var file in files)
             {
                 try
                 {
