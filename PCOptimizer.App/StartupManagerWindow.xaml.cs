@@ -172,7 +172,7 @@ public partial class StartupManagerWindow : Window
                     continue;
 
                 var value = key.GetValue(
-                    valueName, "", RegistryValueOptions.DoNotExpandEnvironmentNamesEnvironmentNames)?.ToString() ?? "";
+                    valueName, "", RegistryValueOptions.DoNotExpandEnvironmentNames)?.ToString() ?? "";
                 if (string.IsNullOrWhiteSpace(value))
                     continue;
 
