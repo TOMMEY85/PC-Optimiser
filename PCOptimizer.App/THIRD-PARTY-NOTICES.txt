@@ -1,0 +1,10 @@
+PC Optimizer v8.1.0 — Notices de composants tiers
+
+LibreHardwareMonitorLib 0.9.6
+Projet : https://github.com/LibreHardwareMonitor/LibreHardwareMonitor
+NuGet : https://www.nuget.org/packages/LibreHardwareMonitorLib/0.9.6
+Licence : Mozilla Public License 2.0 (MPL-2.0)
+
+Cette bibliothèque libre est utilisée pour la lecture des capteurs matériels
+(températures, charge GPU et autres capteurs exposés par le matériel).
+Le code source et les conditions de licence sont disponibles aux liens ci-dessus.

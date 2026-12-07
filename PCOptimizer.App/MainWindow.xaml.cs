@@ -7,6 +7,8 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Windows;
 using Microsoft.Win32;
+using System.Windows.Threading;
+using LibreHardwareMonitor.Hardware;
 
 namespace PCOptimizer;
 
@@ -24,6 +26,39 @@ public partial class MainWindow : Window
         public ulong TotalVirtual;
         public ulong AvailVirtual;
         public ulong AvailExtended;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct NativeFileTime
+    {
+        public uint LowDateTime;
+        public uint HighDateTime;
+    }
+
+    private sealed record HardwareSnapshot(
+        double CpuUsage,
+        double? CpuTemperature,
+        double? GpuUsage,
+        double? GpuTemperature,
+        ulong TotalRamBytes,
+        ulong UsedRamBytes,
+        uint RamUsagePercent,
+        long DiskTotalBytes,
+        long DiskFreeBytes);
+
+    private sealed class UpdateVisitor : IVisitor
+    {
+        public void VisitComputer(IComputer computer) => computer.Traverse(this);
+
+        public void VisitHardware(IHardware hardware)
+        {
+            hardware.Update();
+            foreach (IHardware subHardware in hardware.SubHardware)
+                subHardware.Accept(this);
+        }
+
+        public void VisitSensor(ISensor sensor) { }
+        public void VisitParameter(IParameter parameter) { }
     }
 
     private sealed class BackupState
@@ -51,6 +86,12 @@ public partial class MainWindow : Window
     [DllImport("kernel32.dll")]
     private static extern bool GlobalMemoryStatusEx(ref MemoryStatus lpBuffer);
 
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool GetSystemTimes(
+        out NativeFileTime idleTime,
+        out NativeFileTime kernelTime,
+        out NativeFileTime userTime);
+
     private static readonly string AppDataDir =
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PCOptimizer");
 
@@ -60,6 +101,13 @@ public partial class MainWindow : Window
     private bool _gaming = true;
     private bool _expertMode;
     private readonly ObservableCollection<CustomGame> _customGames = new();
+    private readonly DispatcherTimer _hardwareTimer = new() { Interval = TimeSpan.FromSeconds(1) };
+    private Computer? _hardwareComputer;
+    private bool _hardwareReadingInProgress;
+    private bool _hasCpuSample;
+    private ulong _lastIdleTime;
+    private ulong _lastKernelTime;
+    private ulong _lastUserTime;
 
     public MainWindow()
     {
@@ -68,13 +116,23 @@ public partial class MainWindow : Window
         LoadCustomGames();
         LoadSystemInfo();
         DetectGames();
+        StartHardwareMonitoring();
+    }
+
+    protected override void OnClosed(EventArgs e)
+    {
+        _hardwareTimer.Stop();
+        try { _hardwareComputer?.Close(); } catch { }
+        base.OnClosed(e);
     }
 
     private void LoadSystemInfo()
     {
         SystemText.Text = $"{Environment.OSVersion} • {(Environment.Is64BitOperatingSystem ? "64 bits" : "32 bits")}";
-        CpuText.Text = GetCpuName();
-        GpuText.Text = GetGpuName();
+        CpuText.Text = "-- %";
+        CpuNameText.Text = GetCpuName();
+        GpuText.Text = "-- %";
+        GpuNameText.Text = GetGpuName();
 
         var mem = new MemoryStatus { Length = (uint)Marshal.SizeOf<MemoryStatus>() };
         RamText.Text = GlobalMemoryStatusEx(ref mem)
@@ -101,6 +159,249 @@ public partial class MainWindow : Window
                 ? "Bon potentiel. Quelques optimisations peuvent encore aider."
                 : "Des optimisations sont recommandées pour améliorer la réactivité.";
     }
+
+    private void StartHardwareMonitoring()
+    {
+        try
+        {
+            _hardwareComputer = new Computer
+            {
+                IsCpuEnabled = true,
+                IsGpuEnabled = true,
+                IsMemoryEnabled = true,
+                IsMotherboardEnabled = true,
+                IsStorageEnabled = true
+            };
+            _hardwareComputer.Open();
+            TelemetryStatusText.Text = "CAPTEURS CONNECTÉS";
+        }
+        catch
+        {
+            try { _hardwareComputer?.Close(); } catch { }
+            _hardwareComputer = null;
+            TelemetryStatusText.Text = "CAPTEURS PARTIELS";
+        }
+
+        _hardwareTimer.Tick += HardwareTimer_Tick;
+        _hardwareTimer.Start();
+        _ = RefreshHardwareAsync();
+    }
+
+    private async void HardwareTimer_Tick(object? sender, EventArgs e)
+    {
+        await RefreshHardwareAsync();
+    }
+
+    private async Task RefreshHardwareAsync()
+    {
+        if (_hardwareReadingInProgress)
+            return;
+
+        _hardwareReadingInProgress = true;
+        try
+        {
+            var snapshot = await Task.Run(ReadHardwareSnapshot);
+
+            CpuText.Text = $"{snapshot.CpuUsage:0}%";
+            CpuUsageBar.Value = Math.Clamp(snapshot.CpuUsage, 0, 100);
+            CpuTempText.Text = $"TEMPÉRATURE : {FormatTemperature(snapshot.CpuTemperature)}";
+
+            if (snapshot.GpuUsage.HasValue)
+            {
+                GpuText.Text = $"{snapshot.GpuUsage.Value:0}%";
+                GpuUsageBar.Value = Math.Clamp(snapshot.GpuUsage.Value, 0, 100);
+            }
+            else
+            {
+                GpuText.Text = "N/D";
+                GpuUsageBar.Value = 0;
+            }
+
+            GpuTempText.Text = $"TEMPÉRATURE : {FormatTemperature(snapshot.GpuTemperature)}";
+
+            if (snapshot.TotalRamBytes > 0)
+            {
+                var totalGb = snapshot.TotalRamBytes / 1024d / 1024d / 1024d;
+                var usedGb = snapshot.UsedRamBytes / 1024d / 1024d / 1024d;
+                RamText.Text = $"{snapshot.RamUsagePercent}% utilisé";
+                RamDetailsText.Text = $"{usedGb:0.0} / {totalGb:0.0} Go utilisés";
+                RamUsageBar.Value = Math.Clamp(snapshot.RamUsagePercent, 0, 100);
+            }
+            else
+            {
+                RamText.Text = "Non détectée";
+                RamDetailsText.Text = "Lecture mémoire indisponible";
+                RamUsageBar.Value = 0;
+            }
+
+            if (snapshot.DiskTotalBytes > 0)
+            {
+                var totalGb = snapshot.DiskTotalBytes / 1024d / 1024d / 1024d;
+                var freeGb = snapshot.DiskFreeBytes / 1024d / 1024d / 1024d;
+                var usedPercent = (snapshot.DiskTotalBytes - snapshot.DiskFreeBytes) * 100d / snapshot.DiskTotalBytes;
+                DiskText.Text = $"{usedPercent:0}% utilisé";
+                DiskDetailsText.Text = $"{freeGb:0.0} Go libres / {totalGb:0.0} Go";
+                DiskUsageBar.Value = Math.Clamp(usedPercent, 0, 100);
+            }
+            else
+            {
+                DiskText.Text = "Non détecté";
+                DiskDetailsText.Text = "Lecture du disque indisponible";
+                DiskUsageBar.Value = 0;
+            }
+
+            TelemetryStatusText.Text = "SURVEILLANCE ACTIVE";
+            TelemetryTimeText.Text = DateTime.Now.ToString("HH:mm:ss");
+        }
+        catch
+        {
+            TelemetryStatusText.Text = "LECTURE PARTIELLE";
+        }
+        finally
+        {
+            _hardwareReadingInProgress = false;
+        }
+    }
+
+    private HardwareSnapshot ReadHardwareSnapshot()
+    {
+        var cpuUsage = GetCpuUsagePercent();
+        var memory = new MemoryStatus { Length = (uint)Marshal.SizeOf<MemoryStatus>() };
+        var hasMemory = GlobalMemoryStatusEx(ref memory);
+
+        var totalRam = hasMemory ? memory.TotalPhys : 0UL;
+        var usedRam = hasMemory && memory.TotalPhys >= memory.AvailPhys
+            ? memory.TotalPhys - memory.AvailPhys
+            : 0UL;
+        var ramPercent = hasMemory ? memory.MemoryLoad : 0U;
+
+        long diskTotal = 0;
+        long diskFree = 0;
+        try
+        {
+            var root = Path.GetPathRoot(Environment.SystemDirectory) ?? @"C:\\";
+            var drive = new DriveInfo(root);
+            if (drive.IsReady)
+            {
+                diskTotal = drive.TotalSize;
+                diskFree = drive.AvailableFreeSpace;
+            }
+        }
+        catch { }
+
+        double? cpuTemperature = null;
+        double? gpuUsage = null;
+        double? gpuTemperature = null;
+
+        try
+        {
+            if (_hardwareComputer is not null)
+            {
+                _hardwareComputer.Accept(new UpdateVisitor());
+                var sensors = EnumerateSensors(_hardwareComputer.Hardware).ToList();
+
+                var cpuSensors = sensors
+                    .Where(x => x.Hardware.HardwareType.ToString().Contains("Cpu", StringComparison.OrdinalIgnoreCase))
+                    .Select(x => x.Sensor)
+                    .ToList();
+
+                var gpuSensors = sensors
+                    .Where(x => x.Hardware.HardwareType.ToString().Contains("Gpu", StringComparison.OrdinalIgnoreCase))
+                    .Select(x => x.Sensor)
+                    .ToList();
+
+                cpuTemperature = FindSensorValue(cpuSensors, SensorType.Temperature,
+                    "package", "tctl", "tdie", "cpu");
+
+                gpuUsage = FindSensorValue(gpuSensors, SensorType.Load,
+                    "gpu core", "d3d 3d", "gpu", "core");
+
+                gpuTemperature = FindSensorValue(gpuSensors, SensorType.Temperature,
+                    "hot spot", "gpu core", "gpu");
+            }
+        }
+        catch
+        {
+            // Les capteurs indisponibles n'interrompent jamais la surveillance Windows.
+        }
+
+        return new HardwareSnapshot(
+            cpuUsage, cpuTemperature, gpuUsage, gpuTemperature,
+            totalRam, usedRam, ramPercent, diskTotal, diskFree);
+    }
+
+    private double GetCpuUsagePercent()
+    {
+        if (!GetSystemTimes(out var idle, out var kernel, out var user))
+            return 0;
+
+        var idleNow = ToUInt64(idle);
+        var kernelNow = ToUInt64(kernel);
+        var userNow = ToUInt64(user);
+
+        if (!_hasCpuSample)
+        {
+            _lastIdleTime = idleNow;
+            _lastKernelTime = kernelNow;
+            _lastUserTime = userNow;
+            _hasCpuSample = true;
+            return 0;
+        }
+
+        var idleDelta = idleNow - _lastIdleTime;
+        var kernelDelta = kernelNow - _lastKernelTime;
+        var userDelta = userNow - _lastUserTime;
+        _lastIdleTime = idleNow;
+        _lastKernelTime = kernelNow;
+        _lastUserTime = userNow;
+
+        var totalDelta = kernelDelta + userDelta;
+        if (totalDelta == 0)
+            return 0;
+
+        var busyDelta = totalDelta > idleDelta ? totalDelta - idleDelta : 0;
+        return Math.Clamp(busyDelta * 100d / totalDelta, 0, 100);
+    }
+
+    private static ulong ToUInt64(NativeFileTime time)
+        => ((ulong)time.HighDateTime << 32) | time.LowDateTime;
+
+    private static IEnumerable<(IHardware Hardware, ISensor Sensor)> EnumerateSensors(
+        IEnumerable<IHardware> hardware)
+    {
+        foreach (var item in hardware)
+        {
+            foreach (var sensor in item.Sensors)
+                yield return (item, sensor);
+
+            foreach (var nested in EnumerateSensors(item.SubHardware))
+                yield return nested;
+        }
+    }
+
+    private static double? FindSensorValue(
+        IEnumerable<ISensor> sensors,
+        SensorType type,
+        params string[] preferredNames)
+    {
+        var available = sensors
+            .Where(s => s.SensorType == type && s.Value.HasValue)
+            .ToList();
+
+        foreach (var preferredName in preferredNames)
+        {
+            var match = available.FirstOrDefault(s =>
+                s.Name.Contains(preferredName, StringComparison.OrdinalIgnoreCase));
+
+            if (match?.Value is float value)
+                return value;
+        }
+
+        return available.FirstOrDefault()?.Value is float fallback ? fallback : null;
+    }
+
+    private static string FormatTemperature(double? value)
+        => value.HasValue ? $"{value.Value:0} °C" : "Non disponible";
 
     private static string GetCpuName()
     {

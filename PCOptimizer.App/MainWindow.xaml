@@ -397,12 +397,13 @@
                             <ColumnDefinition Width="0.9*"/>
                         </Grid.ColumnDefinitions>
 
-                        <!-- SYSTEM TELEMETRY -->
+                        <!-- SYSTEM TELEMETRY / LIVE HARDWARE -->
                         <Border Grid.Column="0" Style="{StaticResource HudCard}">
                             <StackPanel>
                                 <DockPanel Margin="0,0,0,12">
                                     <TextBlock Text="01  /  TÉLÉMÉTRIE EN DIRECT" Style="{StaticResource SectionLabel}"/>
-                                    <TextBlock Text="ÉTAT DU MATÉRIEL" Foreground="#617E92" FontSize="9" HorizontalAlignment="Right"/>
+                                    <TextBlock x:Name="TelemetryStatusText" Text="INITIALISATION..."
+                                               Foreground="#47DDF5" FontSize="9" HorizontalAlignment="Right"/>
                                 </DockPanel>
                                 <Grid>
                                     <Grid.ColumnDefinitions>
@@ -417,33 +418,37 @@
                                     <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource InnerCard}">
                                         <StackPanel>
                                             <TextBlock Text="CPU  /  PROCESSEUR" Foreground="#6D93A9" FontSize="9" FontWeight="Bold"/>
-                                            <TextBlock x:Name="CpuText" Text="Detecting..." Style="{StaticResource MetricValue}" Margin="0,7,0,2" TextWrapping="Wrap"/>
-                                            <TextBlock Text="UNITÉ DE TRAITEMENT" Style="{StaticResource DimText}"/>
-                                            <ProgressBar Height="4" Margin="0,10,0,0" Minimum="0" Maximum="100" Value="18" Foreground="#00DDF6" Background="#1B2C3B"/>
+                                            <TextBlock x:Name="CpuText" Text="-- %" Style="{StaticResource MetricValue}" Margin="0,7,0,2"/>
+                                            <TextBlock x:Name="CpuNameText" Text="Détection du processeur..." Style="{StaticResource DimText}" TextWrapping="Wrap" MaxHeight="28"/>
+                                            <TextBlock x:Name="CpuTempText" Text="TEMPÉRATURE : --" Foreground="#FFB45F" FontSize="9" Margin="0,5,0,0"/>
+                                            <ProgressBar x:Name="CpuUsageBar" Height="4" Margin="0,9,0,0" Minimum="0" Maximum="100" Value="0" Foreground="#00DDF6" Background="#1B2C3B"/>
                                         </StackPanel>
                                     </Border>
                                     <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource InnerCard}" Margin="0,0,0,8">
                                         <StackPanel>
                                             <TextBlock Text="GPU  /  GRAPHIQUE" Foreground="#6D93A9" FontSize="9" FontWeight="Bold"/>
-                                            <TextBlock x:Name="GpuText" Text="Detecting..." Style="{StaticResource MetricValue}" Margin="0,7,0,2" TextWrapping="Wrap"/>
-                                            <TextBlock Text="PROCESSEUR GRAPHIQUE" Style="{StaticResource DimText}"/>
-                                            <ProgressBar Height="4" Margin="0,10,0,0" Minimum="0" Maximum="100" Value="12" Foreground="#FF9A4B" Background="#1B2C3B"/>
+                                            <TextBlock x:Name="GpuText" Text="-- %" Style="{StaticResource MetricValue}" Margin="0,7,0,2"/>
+                                            <TextBlock x:Name="GpuNameText" Text="Détection de la carte..." Style="{StaticResource DimText}" TextWrapping="Wrap" MaxHeight="28"/>
+                                            <TextBlock x:Name="GpuTempText" Text="TEMPÉRATURE : --" Foreground="#FFB45F" FontSize="9" Margin="0,5,0,0"/>
+                                            <ProgressBar x:Name="GpuUsageBar" Height="4" Margin="0,9,0,0" Minimum="0" Maximum="100" Value="0" Foreground="#FF9A4B" Background="#1B2C3B"/>
                                         </StackPanel>
                                     </Border>
                                     <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource InnerCard}">
                                         <StackPanel>
                                             <TextBlock Text="RAM  /  MÉMOIRE" Foreground="#6D93A9" FontSize="9" FontWeight="Bold"/>
-                                            <TextBlock x:Name="RamText" Text="Detecting..." Style="{StaticResource MetricValue}" Margin="0,7,0,2"/>
-                                            <TextBlock Text="MÉMOIRE PHYSIQUE" Style="{StaticResource DimText}"/>
-                                            <ProgressBar Height="4" Margin="0,10,0,0" Minimum="0" Maximum="100" Value="42" Foreground="#4FBEFF" Background="#1B2C3B"/>
+                                            <TextBlock x:Name="RamText" Text="-- % utilisé" Style="{StaticResource MetricValue}" Margin="0,7,0,2"/>
+                                            <TextBlock x:Name="RamDetailsText" Text="Mesure en cours..." Style="{StaticResource DimText}"/>
+                                            <TextBlock Text="MÉMOIRE PHYSIQUE" Style="{StaticResource DimText}" Margin="0,5,0,0"/>
+                                            <ProgressBar x:Name="RamUsageBar" Height="4" Margin="0,9,0,0" Minimum="0" Maximum="100" Value="0" Foreground="#4FBEFF" Background="#1B2C3B"/>
                                         </StackPanel>
                                     </Border>
                                     <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource InnerCard}" Margin="0,0,0,8">
                                         <StackPanel>
                                             <TextBlock Text="SSD  /  STOCKAGE" Foreground="#6D93A9" FontSize="9" FontWeight="Bold"/>
-                                            <TextBlock x:Name="DiskText" Text="Detecting..." Style="{StaticResource MetricValue}" Margin="0,7,0,2"/>
-                                            <TextBlock Text="ESPACE LIBRE DU DISQUE SYSTÈME" Style="{StaticResource DimText}"/>
-                                            <ProgressBar Height="4" Margin="0,10,0,0" Minimum="0" Maximum="100" Value="70" Foreground="#F2B84A" Background="#1B2C3B"/>
+                                            <TextBlock x:Name="DiskText" Text="-- % utilisé" Style="{StaticResource MetricValue}" Margin="0,7,0,2"/>
+                                            <TextBlock x:Name="DiskDetailsText" Text="Mesure en cours..." Style="{StaticResource DimText}" TextWrapping="Wrap"/>
+                                            <TextBlock Text="DISQUE SYSTÈME" Style="{StaticResource DimText}" Margin="0,5,0,0"/>
+                                            <ProgressBar x:Name="DiskUsageBar" Height="4" Margin="0,9,0,0" Minimum="0" Maximum="100" Value="0" Foreground="#F2B84A" Background="#1B2C3B"/>
                                         </StackPanel>
                                     </Border>
                                 </Grid>
@@ -451,16 +456,16 @@
                                     <Grid>
                                         <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
                                         <StackPanel>
-                                            <TextBlock Text="VERSION WINDOWS" Foreground="#66869B" FontSize="8"/>
-                                            <TextBlock Text="WINDOWS x64" Foreground="#DDEBF5" FontSize="10" FontWeight="Bold" Margin="0,3,0,0"/>
+                                            <TextBlock Text="SURVEILLANCE" Foreground="#66869B" FontSize="8"/>
+                                            <TextBlock Text="AUTOMATIQUE" Foreground="#DDEBF5" FontSize="10" FontWeight="Bold" Margin="0,3,0,0"/>
                                         </StackPanel>
                                         <StackPanel Grid.Column="1">
-                                            <TextBlock Text="MODE DE CONTRÔLE" Foreground="#66869B" FontSize="8"/>
-                                            <TextBlock Text="TEMPS RÉEL" Foreground="#47DDF5" FontSize="10" FontWeight="Bold" Margin="0,3,0,0"/>
+                                            <TextBlock Text="FRÉQUENCE" Foreground="#66869B" FontSize="8"/>
+                                            <TextBlock Text="1 SECONDE" Foreground="#47DDF5" FontSize="10" FontWeight="Bold" Margin="0,3,0,0"/>
                                         </StackPanel>
                                         <StackPanel Grid.Column="2">
-                                            <TextBlock Text="PROFILE" Foreground="#66869B" FontSize="8"/>
-                                            <TextBlock Text="ADAPTATIF" Foreground="#FFB45F" FontSize="10" FontWeight="Bold" Margin="0,3,0,0"/>
+                                            <TextBlock Text="DERNIÈRE MESURE" Foreground="#66869B" FontSize="8"/>
+                                            <TextBlock x:Name="TelemetryTimeText" Text="--:--:--" Foreground="#FFB45F" FontSize="10" FontWeight="Bold" Margin="0,3,0,0"/>
                                         </StackPanel>
                                     </Grid>
                                 </Border>
